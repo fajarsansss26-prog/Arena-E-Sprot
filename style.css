@@ -1,0 +1,636 @@
+/* =================================
+   1. VARIABEL WARNA
+   Ditulis sekali di sini, dipakai di mana saja.
+   Mau ganti warna? Cukup ubah di sini.
+================================= */
+
+:root {
+    --bg-utama: #0b0b16;
+    --bg-navbar: #151525;
+    --bg-kartu: #171729;
+    --bg-input: #0f0f20;
+    --garis: #30304d;
+    --garis-input: #41415e;
+
+    --ungu: #8b5cf6;
+    --ungu-muda: #a78bfa;
+    --ungu-tombol: #7c3aed;
+    --ungu-tombol-hover: #5b21b6;
+    --biru-neon: #38bdf8;
+
+    --teks-redup: #ccccdd;
+}
+
+
+/* =================================
+   2. RESET DASAR
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-utama);
+    color: white;
+    line-height: 1.6;
+}
+
+
+/* =================================
+   3. NAVBAR
+================================= */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* logo di kiri, menu di kanan */
+    padding: 18px 8%;
+    background-color: var(--bg-navbar);
+    border-bottom: 1px solid var(--garis);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.logo {
+    color: var(--ungu);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--biru-neon);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--ungu-muda);
+}
+
+
+/* =================================
+   4. TOMBOL
+================================= */
+
+.btn {
+    display: inline-block;
+    background-color: var(--ungu-tombol);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--ungu-tombol-hover);
+    transform: translateY(-2px);
+}
+
+
+/* =================================
+   5. JUDUL HALAMAN (dipakai di semua halaman)
+================================= */
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-title h1 {
+    color: var(--ungu-muda);
+    margin-bottom: 8px;
+}
+
+.section-title p {
+    color: var(--teks-redup);
+}
+
+
+/* =================================
+   6. BERANDA / HERO
+================================= */
+
+.hero {
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 50px 8%;
+    background: linear-gradient(135deg, #0b0b16, #171735);
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--biru-neon);
+}
+
+.hero p {
+    color: var(--teks-redup);
+    margin-bottom: 25px;
+}
+
+.hero img {
+    flex: 1;
+    min-width: 0;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--garis-input);
+}
+
+
+/* =================================
+   7. KATEGORI GAME
+================================= */
+
+.games {
+    padding: 50px 8%;
+}
+
+.games h2 {
+    color: var(--ungu-muda);
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.games > p {
+    color: var(--teks-redup);
+    margin-bottom: 25px;
+}
+
+.game-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.game-card {
+    background-color: var(--bg-kartu);
+    border: 1px solid var(--garis);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+/* .game-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--ungu);
+} */
+
+.game-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.game-card h3 {
+    padding: 15px 15px 5px;
+    color: var(--ungu-muda);
+}
+
+.game-card p {
+    padding: 0 15px 20px;
+    color: var(--teks-redup);
+}
+
+
+/* =================================
+   8. HALAMAN PENDAFTARAN
+================================= */
+
+.form-section {
+    width: 90%;
+    max-width: 750px;
+    margin: 50px auto;
+}
+
+.form-container {
+    background-color: var(--bg-kartu);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--garis);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* Gaya input & select dibuat satu kali untuk semua form */
+.form-group input,
+.form-group select,
+#searchParticipant {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--bg-input);
+    color: white;
+    border: 1px solid var(--garis-input);
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+#searchParticipant:focus {
+    border-color: var(--ungu);
+}
+
+.form-container h3 {
+    color: var(--ungu-muda);
+    margin: 25px 0 12px;
+}
+
+#playersContainer {
+    margin-bottom: 20px;
+}
+
+#playersContainer > p {
+    color: var(--teks-redup);
+}
+
+.form-container .btn {
+    width: 100%;
+}
+
+/* Pesan error / sukses di bawah form */
+.pesan {
+    margin-bottom: 18px;
+    padding: 12px;
+    border-radius: 6px;
+    display: none;
+}
+
+.pesan.error {
+    display: block;
+    background-color: #3b1219;
+    border: 1px solid #ef4444;
+    color: #fca5a5;
+}
+
+.pesan.sukses {
+    display: block;
+    background-color: #0f2e1d;
+    border: 1px solid #22c55e;
+    color: #86efac;
+}
+
+
+/* =================================
+   9. HALAMAN JADWAL & PESERTA
+================================= */
+
+.page-section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 50px auto;
+    min-height: 400px;
+}
+
+.search-container {
+    margin-bottom: 20px;
+}
+
+#searchParticipant {
+    max-width: 400px;
+}
+
+#searchParticipant::placeholder {
+    color: #aaa;
+}
+
+
+/* =================================
+   10. TABEL
+================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto; /* tabel bisa digeser di HP */
+}
+
+table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    background-color: var(--bg-kartu);
+}
+
+th,
+td {
+    padding: 14px;
+    text-align: left;
+    border: 1px solid var(--garis);
+}
+
+th {
+    background-color: #5424a8;
+}
+
+td {
+    color: #eeeeff;
+}
+
+tr:nth-child(even) {
+    background-color: #202038;
+}
+
+tbody tr:hover {
+    background-color: #292944;
+}
+
+/* Label status pada tabel jadwal */
+.status {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 20px;
+    background-color: #0c2a3d;
+    border: 1px solid var(--biru-neon);
+    color: var(--biru-neon);
+    font-size: 14px;
+}
+
+/* Tulisan saat pencarian tidak menemukan hasil */
+.kosong {
+    text-align: center;
+    color: var(--teks-redup);
+}
+
+
+/* =================================
+   11. FOOTER
+================================= */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+    background-color: var(--bg-navbar);
+    color: #aaa;
+}
+
+
+/* =================================
+   12. RESPONSIVE (TAMPILAN HP)
+   Hanya SATU blok, supaya tidak bertabrakan.
+================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 5%;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero img {
+        flex: none;
+        width: 100%;
+        height: 250px;
+    }
+
+    .games {
+        padding: 40px 5%;
+    }
+
+    .game-container {
+        grid-template-columns: 1fr;
+    }
+
+    .form-section {
+        margin: 30px auto;
+    }
+
+    .form-container {
+        padding: 20px;
+    }
+
+    .page-section {
+        width: 92%;
+    }
+}
+/* =================================
+   13. TOMBOL HAPUS (halaman peserta)
+================================= */
+
+.btn-hapus {
+    padding: 6px 14px;
+    background-color: transparent;
+    color: #fca5a5;
+    border: 1px solid #ef4444;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-hapus:hover {
+    background-color: #ef4444;
+    color: white;
+}
+
+/* Tulisan "Contoh" untuk tim yang tidak bisa dihapus */
+.label-contoh {
+    color: #888899;
+    font-size: 14px;
+}
+/* =================================
+   14. FORMULIR JADWAL
+================================= */
+
+.form-jadwal {
+    max-width: 750px;
+    margin: 50px auto 0;
+}
+
+/* Supaya atribut hidden selalu menyembunyikan elemen */
+[hidden] {
+    display: none !important;
+}
+
+/* Supaya ikon kalender & jam pada input tanggal/waktu terlihat di tema gelap */
+.form-group input[type="date"],
+.form-group input[type="time"] {
+    color-scheme: dark;
+}
+
+/* Daftar centang tim (untuk PUBG Mobile & Free Fire) */
+.daftar-centang {
+    background-color: var(--bg-input);
+    border: 1px solid var(--garis-input);
+    border-radius: 6px;
+    padding: 12px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.form-group .daftar-centang label.item-centang {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.form-group .daftar-centang input[type="checkbox"] {
+    width: auto;
+    padding: 0;
+    accent-color: var(--ungu);
+}
+
+.teks-redup {
+    color: var(--teks-redup);
+}
+
+/* Daftar nama tim kecil di bawah judul ronde (tabel jadwal) */
+.daftar-tim-kecil {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--teks-redup);
+}
+/* =================================
+   15. INFORMASI TURNAMEN (beranda)
+================================= */
+
+.info-turnamen {
+    padding: 50px 8% 0;
+}
+
+.info-turnamen h2 {
+    color: var(--ungu-muda);
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.info-turnamen > p {
+    color: var(--teks-redup);
+    margin-bottom: 25px;
+}
+
+.info-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.info-card {
+    background-color: var(--bg-kartu);
+    border: 1px solid var(--garis);
+    border-left: 3px solid var(--biru-neon);
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.info-card h3 {
+    color: var(--ungu-muda);
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.info-card p {
+    color: var(--teks-redup);
+    font-size: 15px;
+}
+
+.judul-format {
+    color: var(--ungu-muda);
+    margin: 30px 0 10px;
+}
+
+.daftar-format {
+    list-style: none;
+}
+
+.daftar-format li {
+    color: var(--teks-redup);
+    margin-bottom: 8px;
+    padding-left: 18px;
+    position: relative;
+}
+
+.daftar-format li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--biru-neon);
+}
+
+.daftar-format strong {
+    color: white;
+}
+
+/* Tampilan HP: kartu info jadi 2 kolom, lalu 1 kolom di layar kecil */
+@media (max-width: 900px) {
+    .info-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .info-turnamen {
+        padding: 40px 5% 0;
+    }
+}
+
+@media (max-width: 500px) {
+    .info-container {
+        grid-template-columns: 1fr;
+    }
+}

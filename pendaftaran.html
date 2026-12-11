@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARENA ESPORT | Pendaftaran</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <div class="brand">
+                <img src="img/logo.jpeg" alt="Logo Arena Esport">
+                <div class="logo">ARENA <span>ESPORT</span></div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="pendaftaran.html">Pendaftaran</a></li>
+                <li><a href="jadwal.html">Jadwal</a></li>
+                <li><a href="peserta.html">Peserta</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main class="form-section">
+
+        <div class="section-title">
+            <h1>PENDAFTARAN TIM</h1>
+            <p>Silakan isi data tim untuk mengikuti turnamen.</p>
+        </div>
+
+        <form id="registrationForm" class="form-container">
+
+            <div class="form-group">
+                <label for="game">Pilih Game</label>
+                <select id="game" required>
+                    <option value="">-- Pilih Game --</option>
+                    <option value="Mobile Legends">Mobile Legends</option>
+                    <option value="PUBG Mobile">PUBG Mobile</option>
+                    <option value="Free Fire">Free Fire</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="teamName">Nama Tim</label>
+                <input type="text" id="teamName"
+                       placeholder="Masukkan nama tim" required>
+            </div>
+
+            <div class="form-group">
+                <label for="leaderName">Nama Ketua Tim</label>
+                <input type="text" id="leaderName"
+                       placeholder="Masukkan nama ketua" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email"
+                       placeholder="Masukkan email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Nomor WhatsApp</label>
+                <input type="tel" id="phone"
+                       placeholder="Contoh: 081234567890"
+                       pattern="[0-9]{10,15}"
+                       title="Isi dengan angka saja, 10 sampai 15 digit"
+                       required>
+            </div>
+
+            <h3>ANGGOTA TIM</h3>
+
+            <div id="playersContainer">
+                <p>Pilih game terlebih dahulu untuk mengisi anggota tim.</p>
+            </div>
+
+            <!-- Pesan error / sukses akan muncul di sini (diisi oleh JavaScript) -->
+            <div id="pesanForm" class="pesan"></div>
+
+            <button type="submit" class="btn">Daftar Sekarang</button>
+
+        </form>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ARENA ESPORT. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

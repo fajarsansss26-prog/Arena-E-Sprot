@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARENA ESPORT | Peserta</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <div class="brand">
+                <img src="img/logo.jpeg" alt="Logo Arena Esport">
+                <div class="logo">ARENA <span>ESPORT</span></div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="pendaftaran.html">Pendaftaran</a></li>
+                <li><a href="jadwal.html">Jadwal</a></li>
+                <li><a href="peserta.html">Peserta</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main class="page-section">
+
+        <section>
+
+            <div class="section-title">
+                <h1>DAFTAR PESERTA</h1>
+                <p>Daftar tim yang mengikuti turnamen.</p>
+            </div>
+
+            <div class="search-container">
+                <input type="text" id="searchParticipant"
+                       placeholder="Cari nama tim...">
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama Tim</th>
+                            <th>Game</th>
+                            <th>Ketua Tim</th>
+                            <th>Jumlah Pemain</th>
+                            <th>Kode Tiket</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <!-- Dikosongkan: isinya diisi oleh script.js -->
+                    <tbody id="participantTable"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section>
+
+            <!-- Formulir untuk menentukan jadwal pertandingan -->
+            <form id="scheduleForm" class="form-container form-jadwal">
+
+                <h3>TAMBAH PERTANDINGAN</h3>
+
+                <div class="form-group">
+                    <label for="jadwalGame">Game</label>
+                    <select id="jadwalGame" required>
+                        <option value="">-- Pilih Game --</option>
+                        <option value="Mobile Legends">Mobile Legends</option>
+                        <option value="PUBG Mobile">PUBG Mobile</option>
+                        <option value="Free Fire">Free Fire</option>
+                    </select>
+                </div>
+
+                <!-- Tampil untuk Mobile Legends (1 tim lawan 1 tim) -->
+                <div id="bagianHead" hidden>
+
+                    <div class="form-group">
+                        <label for="timA">Tim 1</label>
+                        <select id="timA"></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="timB">Tim 2</label>
+                        <select id="timB"></select>
+                    </div>
+
+                </div>
+
+                <!-- Tampil untuk PUBG Mobile & Free Fire (satu ronde, banyak tim) -->
+                <div id="bagianRonde" hidden>
+
+                    <div class="form-group">
+                        <label for="namaRonde">Nama Ronde</label>
+                        <input type="text" id="namaRonde"
+                               placeholder="Contoh: Ronde 1">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tim yang Ikut (centang minimal 2)</label>
+                        <div id="daftarTimCheckbox" class="daftar-centang"></div>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="tanggalMain">Tanggal</label>
+                    <input type="date" id="tanggalMain" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="waktuMain">Waktu (WIB)</label>
+                    <input type="time" id="waktuMain" required>
+                </div>
+
+                <!-- Pesan error / sukses (diisi oleh JavaScript) -->
+                <div id="pesanForm" class="pesan"></div>
+
+                <button type="submit" class="btn">Simpan Jadwal</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ARENA ESPORT. All Rights Reserved.</p>
+    </footer>
+
+    <!-- jQuery harus dimuat SEBELUM script.js -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
